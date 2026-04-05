@@ -11,6 +11,8 @@ CREATE TABLE users (
     status VARCHAR(50) NOT NULL
 );
 
+Go to BACKEND folder and find .env file to input values
+
 If ERROR (VITE NOT FOUND):
 cd frontend
 npm install
