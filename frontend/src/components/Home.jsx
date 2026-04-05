@@ -69,7 +69,7 @@ function Home() {
     <div className="app-container">
       <div className="main-content">
         <div className="header-container">
-          <h2 className="header-title">Users Data</h2>
+          <h2 className="header-title">Recruitment Data</h2>
 
           <div className="btns">
             <div className="sort-dropdown">
@@ -112,7 +112,7 @@ function Home() {
               <th>Name</th>
               <th>Email</th>
               <th>Phone</th>
-              <th>Department</th>
+              <th>Status</th>
               <th>Actions</th>
             </tr>
           </thead>
@@ -129,7 +129,7 @@ function Home() {
                   <td>{user.name}</td>
                   <td>{user.email}</td>
                   <td>{user.phone}</td>
-                  <td>{user.department}</td>
+                  <td>{user.status}</td>
                   <td>
                     <div className="linkBtns">
                       <Link to={`/read/${user.id}`} className="read">

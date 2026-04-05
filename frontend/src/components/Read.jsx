@@ -57,7 +57,7 @@ function Read() {
                 <strong>Phone:</strong> <span>{user.phone}</span>
             </div>
             <div className="user-details-group">
-                <strong>Department:</strong> <span>{user.department}</span>
+                <strong>Status:</strong> <span>{user.status}</span>
             </div>
 
             <div className="read-actions">

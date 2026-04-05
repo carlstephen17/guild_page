@@ -14,14 +14,10 @@ function Edit() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-
-  // departments
-  const [departmentID, setDepartmentID] = useState("");
-  const [departments, setDepartments] = useState([]);
+  const [status, setStatus] = useState("");
 
   useEffect(() => {
     fetchUserData();
-    fetchDepartments();
   }, [id]);
 
   async function fetchUserData() {
@@ -32,24 +28,11 @@ function Edit() {
         setName(data.name);
         setEmail(data.email);
         setPhone(data.phone);
-        setDepartmentID(data.departmentID);
+        setStatus(data.status);
       }
     } catch (err) {
       toast.error("Error fetching user data");
       console.error("Error fetching user:", err);
-    }
-  };
-
-  async function fetchDepartments() {
-    try {
-        const response = await fetch(`${API}/departments`);
-        if (response.ok) {
-            const data = await response.json();
-            setDepartments(data);
-        }
-    } catch (error) {
-        toast.error("Error fetching departments!");
-        console.error(error);
     }
   };
 
@@ -76,7 +59,7 @@ function Edit() {
           name,
           email,
           phone,
-          department_id: departmentID,
+          status,
         }),
       });
 
@@ -125,17 +108,17 @@ function Edit() {
             />
           </div>
           <div className="edit-form-group">
-            <label>Department</label>
+            <label>Status</label>
             <select
-              value={departmentID}
-              onChange={(e) => setDepartmentID(e.target.value)}
+              value={status}
+              onChange={(e) => setStatus(e.target.value)}
             >
-              <option value="">Select Department</option>
-              {departments.map((department) => (
-                <option key={department.id} value={department.id}>
-                  {department.name}
-                </option>
-              ))}
+              <option value="">Select Status</option>
+              <option value="Pending">Pending</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+              <option value="Accepted">Accepted</option>
+              <option value="Rejected">Rejected</option>
             </select>
           </div>
           <div className="edit-actions">

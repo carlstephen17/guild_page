@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { API } from '../API';
 import '../styles/CreateStyle.css';
@@ -7,21 +7,18 @@ import { FaCheck } from "react-icons/fa";
 import toast from "react-hot-toast";
 
 function Create() {
-  // departments
-  const [departments, setDepartments] = useState([]);
-  const [departmentID, setDepartmentID] = useState('');
-
   // users
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
+  const [status, setStatus] = useState('');
 
   const navigate = useNavigate();
 
   async function handleCreate(e) {
     e.preventDefault();
 
-    if (!name || !email || !phone || !departmentID) {
+    if (!name || !email || !phone || !status) {
       toast.error("All fields are required");
       return;
     }
@@ -36,11 +33,15 @@ function Create() {
       return;
     }
 
+    if (name.length > 100 || email.length > 100) {
+      toast.error("Name and email must be less than 100 characters");
+      return;
+    }
     try {
       const response = await fetch(`${API}/users`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, phone, department_id: departmentID }),
+        body: JSON.stringify({ name, email, phone, status }), // ✅ fixed
       });
 
       if (response.ok) {
@@ -55,26 +56,6 @@ function Create() {
     }
   }
 
-  async function fetchDepartments() {
-    try {
-      const response = await fetch(`${API}/departments`);
-
-      if (response.ok) {
-        toast.success("Departments fetched successfully!");
-        const data = await response.json();
-        setDepartments(data);
-      }
-
-    } catch (err) {
-      toast.error("Error fetching departments");
-      console.error(err);
-    }
-  }
-
-  useEffect(() => {
-    fetchDepartments()
-  }, [])
-
   return (
     <div className="main-content">
       <div className="create-container">
@@ -84,7 +65,7 @@ function Create() {
           <div className="create-form-group">
             <label>Name</label>
             <input
-              type='text'
+              type="text"
               placeholder="Enter name"
               value={name}
               onChange={e => setName(e.target.value)}
@@ -115,26 +96,28 @@ function Create() {
           </div>
 
           <div className="create-form-group">
-            <label>Department</label>
+            <label>Status</label>
             <select
-              value={departmentID}
-              onChange={e => setDepartmentID(e.target.value)}
+              value={status}
+              onChange={e => setStatus(e.target.value)}
+              required
             >
-              <option value=''>Select Department</option>
-              {departments.map(department => (
-                <option
-                  key={department.id}
-                  value={department.id}
-                >
-                  {department.name}
-                </option>
-              ))}
+              <option value="">Select Status</option>
+              <option value="Pending">Pending</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+              <option value="Accepted">Accepted</option>
+              <option value="Rejected">Rejected</option>
             </select>
           </div>
 
           <div className="create-actions">
-            <Link to="/" className="btn-cancel"><TbCancel /></Link>
-            <button type="submit" className="btn-update"><FaCheck /></button>
+            <Link to="/" className="btn-cancel">
+              <TbCancel />
+            </Link>
+            <button type="submit" className="btn-update">
+              <FaCheck />
+            </button>
           </div>
         </form>
       </div>

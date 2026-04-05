@@ -14,7 +14,7 @@ const db = mysql.createConnection({
     host: "localhost",
     user: "root",
     password: "@mxmxyzptlk3",
-    database: "crud"
+    database: "guild_page"
 });
 
 db.connect((err) => {
@@ -25,11 +25,7 @@ db.connect((err) => {
 // GET all users sorted by ID ascending
 app.get('/users', (req, res) => {
     const sql = `
-        SELECT u.id, u.name, u.email, u.phone, d.id as departmentID, d.name AS department
-        FROM users u
-        JOIN departments d ON u.department_id = d.id
-        ORDER BY u.id
-    `;
+        SELECT * FROM users`;
     db.query(sql, (err, result) => {
         if (err) return res.status(500).json({ error: err });
         res.json(result);
@@ -41,11 +37,7 @@ app.get('/users', (req, res) => {
 app.get('/users/:id', (req, res) => {
     const { id } = req.params;
     const sql = `
-        SELECT u.id, u.name, u.email, u.phone, d.name AS department
-        FROM users u
-        JOIN departments d ON u.department_id = d.id
-        WHERE u.id = ?
-    `;
+        SELECT * FROM users WHERE id = ?`;
     db.query(sql, [id], (err, result) => {
         if (err) return res.status(500).json({ error: err });
         res.json(result[0] || null);
@@ -54,9 +46,9 @@ app.get('/users/:id', (req, res) => {
 
 // CREATE a user
 app.post('/users', (req, res) => {
-    const { name, email, phone, department_id } = req.body;
-    const sql = 'INSERT INTO users(name, email, phone, department_id) VALUES(?,?,?,?)';
-    db.query(sql, [name, email, phone, department_id], (err, result) => {
+    const { name, email, phone, status } = req.body;
+    const sql = 'INSERT INTO users(name, email, phone, status) VALUES(?,?,?,?)';
+    db.query(sql, [name, email, phone, status], (err, result) => {
         if (err) return res.status(500).json({ error: err });
         res.json({ message: "User created!", id: result.insertId });
     });
@@ -65,9 +57,9 @@ app.post('/users', (req, res) => {
 // UPDATE a user
 app.put('/users/:id', (req, res) => {
     const { id } = req.params;
-    const { name, email, phone, department_id } = req.body;
-    const sql = 'UPDATE users SET name = ?, email = ?, phone = ?, department_id = ? WHERE id = ?';
-    db.query(sql, [name, email, phone, department_id, id], (err, result) => {
+    const { name, email, phone, status } = req.body;
+    const sql = 'UPDATE users SET name = ?, email = ?, phone = ?, status = ? WHERE id = ?';
+    db.query(sql, [name, email, phone, status, id], (err, result) => {
         if (err) return res.status(500).json({ error: err });
         res.json({ message: "User updated!", affectedRows: result.affectedRows });
     });
@@ -89,15 +81,6 @@ app.delete('/users', (req, res) => {
     db.query(sql, (err) => {
         if (err) return res.status(500).json({ error: err });
         res.json({ message: "All users deleted and ID reset!" });
-    });
-});
-
-// GET all departments
-app.get('/departments', (req, res) => {
-    const sql = 'SELECT * FROM departments ORDER BY id';
-    db.query(sql, (err, result) => {
-        if (err) return res.status(500).json({ error: err });
-        res.json(result);
     });
 });
 
