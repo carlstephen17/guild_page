@@ -7,7 +7,6 @@ import { FaCheck } from "react-icons/fa";
 import toast from "react-hot-toast";
 
 function Create() {
-  // users
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');

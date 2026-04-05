@@ -25,7 +25,8 @@ db.connect((err) => {
     console.log("Database Connected!");
 });
 
-// GET all users sorted by ID ascending
+
+// GET ALL users
 app.get('/users', (req, res) => {
     const sql = `
         SELECT * FROM users`;

@@ -10,7 +10,6 @@ function Edit() {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  // users
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
